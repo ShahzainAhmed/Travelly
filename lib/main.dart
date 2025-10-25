@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Flutter Template',
+          title: 'Travel Bali',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
           initialRoute: AppRoutes.homeScreen,

@@ -7,8 +7,8 @@ class AppTypography {
   static TextStyle interLight(double size) => GoogleFonts.inter(
       fontSize: size.sp, fontWeight: FontWeight.w400, letterSpacing: 0);
 
-  static TextStyle interMedium(double size) =>
-      GoogleFonts.inter(fontSize: size.sp, fontWeight: FontWeight.w500);
+  static TextStyle interMedium(double size) => GoogleFonts.inter(
+      fontSize: size.sp, fontWeight: FontWeight.w500, letterSpacing: 0);
 
   static TextStyle interBold(double size) => GoogleFonts.inter(
       fontSize: size.sp, fontWeight: FontWeight.w600, letterSpacing: 0);
