@@ -1,17 +1,38 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:flutter/material.dart';
+import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_navigation/get_navigation.dart';
+import 'package:travel_bali/models/card_model.dart';
 import 'package:travel_bali/resources/app_assets.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
+import 'package:travel_bali/routes/app_routes.dart';
 import 'package:travel_bali/view/home/widgets/search_bar.dart';
+import 'package:travel_bali/view/home/widgets/swipe_cards.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
   @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  int _currentIndex = 0;
+  @override
   Widget build(BuildContext context) {
+    List<Widget> cards = cardList
+        .map((card) => SwipeCards(
+              image: card.image,
+              price: card.price,
+              onTap: () {
+                Get.toNamed(AppRoutes.detailScreen, arguments: card);
+              },
+            ))
+        .toList();
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.only(top: 60.h),
@@ -84,20 +105,27 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             SizedBox(height: 20.h),
-            Center(
-              child: Container(
-                width: 270.w,
-                height: 300.h,
-                decoration: BoxDecoration(
-                  color: AppColors.kCategory3,
-                  borderRadius: BorderRadius.circular(26.r),
-                ),
-                child: Center(
-                    // child: Image.asset(
-                    //   AppAssets.profilePic,
-                    //   fit: BoxFit.cover,
-                    // ),
-                    ),
+            Flexible(
+              child: CardSwiper(
+                backCardOffset: const Offset(0, 0),
+                numberOfCardsDisplayed: cards.length,
+                cardsCount: cards.length,
+                onSwipe: (previousIndex, currentIndex, direction) {
+                  if (currentIndex != null && currentIndex < cardList.length) {
+                    setState(() {
+                      _currentIndex = currentIndex;
+                    });
+                  }
+                  return true;
+                },
+                cardBuilder: (
+                  context,
+                  index,
+                  horizontalOffsetPercentage,
+                  verticalOffsetPercentage,
+                ) {
+                  return cards[index];
+                },
               ),
             ),
           ],
