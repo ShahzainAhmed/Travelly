@@ -70,13 +70,6 @@ class DetailScreen extends StatelessWidget {
                       "Bali offers a perfect mix of culture, nature, and adventure. From serence beaches and ...",
                       style: AppTypography.interLight(12),
                     ),
-                    SizedBox(height: 10.h),
-                    Text(
-                      "Read More",
-                      style: AppTypography.interMedium(12).copyWith(
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
                     SizedBox(height: 20.h),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

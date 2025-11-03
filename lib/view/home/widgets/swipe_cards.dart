@@ -1,7 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
 import 'dart:ui';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -10,7 +9,7 @@ import 'package:travel_bali/resources/app_typography.dart';
 import 'package:travel_bali/widgets/circle_icon.dart';
 import 'package:travel_bali/widgets/star_rating.dart';
 
-class SwipeCards extends StatelessWidget {
+class SwipeCards extends StatefulWidget {
   final VoidCallback onTap;
   final String image;
   final String price;
@@ -27,9 +26,17 @@ class SwipeCards extends StatelessWidget {
   });
 
   @override
+  State<SwipeCards> createState() => _SwipeCardsState();
+}
+
+class _SwipeCardsState extends State<SwipeCards> {
+  double dragPosition = 0;
+  bool unlocked = false;
+
+  @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: widget.onTap,
       child: Align(
         alignment: Alignment.topCenter,
         child: Container(
@@ -50,8 +57,7 @@ class SwipeCards extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                Image.asset(image, fit: BoxFit.cover),
-                // Subtle gradient overlay at the bottom
+                Image.asset(widget.image, fit: BoxFit.cover),
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Container(
@@ -81,14 +87,14 @@ class SwipeCards extends StatelessWidget {
                       ),
                       SizedBox(height: 6.h),
                       Text(
-                        title,
+                        widget.title,
                         style: AppTypography.interExtraBold(16)
                             .copyWith(color: AppColors.kWhiteColor),
                       ),
                       SizedBox(height: 6.h),
                       Row(
                         children: [
-                          StarRating(title: rating.toString()),
+                          StarRating(title: widget.rating.toString()),
                           SizedBox(width: 10.w),
                           Text(
                             "217 Reviews",
@@ -102,36 +108,74 @@ class SwipeCards extends StatelessWidget {
                   ),
                 ),
 
-                // See More Container
+                /// Slide-to-unlock "See More"
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Padding(
                     padding:
                         EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
                     child: ClipRRect(
+                      borderRadius: BorderRadius.circular(50.r),
                       child: BackdropFilter(
                         filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
                         child: Container(
-                          width: Get.width,
                           height: 42.h,
+                          width: Get.width,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(50.r),
-                            color: AppColors.kWhiteColor.withOpacity(0.3),
+                            color: AppColors.kWhiteColor.withOpacity(0.25),
                           ),
                           child: Stack(
-                            alignment: Alignment.center,
+                            alignment: Alignment.centerLeft,
                             children: [
                               Center(
-                                child: Text(
-                                  "See More",
-                                  style: AppTypography.interBold(12)
-                                      .copyWith(color: AppColors.kWhiteColor),
+                                child: AnimatedOpacity(
+                                  opacity: dragPosition > 100 ? 0.3 : 1,
+                                  duration: const Duration(milliseconds: 200),
+                                  child: Text(
+                                    "Slide to Explore",
+                                    style: AppTypography.interBold(12)
+                                        .copyWith(color: AppColors.kWhiteColor),
+                                  ),
                                 ),
                               ),
+
+                              // Draggable circle icon
                               Positioned(
-                                right: 0.w,
-                                child:
-                                    CircleIcon(icon: Icons.arrow_forward_ios),
+                                left: dragPosition,
+                                child: GestureDetector(
+                                  onHorizontalDragUpdate: (details) {
+                                    setState(() {
+                                      dragPosition += details.delta.dx;
+                                      dragPosition = dragPosition.clamp(
+                                          0.0, Get.width * 0.75 - 40.w);
+                                    });
+                                  },
+                                  onHorizontalDragEnd: (details) {
+                                    if (dragPosition > Get.width * 0.5 - 60.w) {
+                                      // If dragged enough, trigger action
+                                      setState(() {
+                                        unlocked = true;
+                                      });
+                                      widget.onTap();
+                                    }
+                                    // Reset position
+                                    Future.delayed(
+                                      const Duration(milliseconds: 300),
+                                      () {
+                                        if (mounted) {
+                                          setState(() {
+                                            dragPosition = 0;
+                                            unlocked = false;
+                                          });
+                                        }
+                                      },
+                                    );
+                                  },
+                                  child: CircleIcon(
+                                    icon: Icons.arrow_forward_ios,
+                                  ),
+                                ),
                               ),
                             ],
                           ),
