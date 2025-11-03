@@ -13,6 +13,7 @@ import 'package:travel_bali/widgets/star_rating.dart';
 class SwipeCards extends StatefulWidget {
   final VoidCallback onTap;
   final String image;
+  final String country;
   final String price;
   final String title;
   final double rating;
@@ -24,6 +25,7 @@ class SwipeCards extends StatefulWidget {
     required this.price,
     required this.title,
     required this.rating,
+    required this.country,
   });
 
   @override
@@ -98,7 +100,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                     ),
                     Spacer(),
                     Text(
-                      "Indonesia",
+                      widget.country,
                       style: AppTypography.interMedium(14)
                           .copyWith(color: AppColors.kWhiteColor),
                     ),
