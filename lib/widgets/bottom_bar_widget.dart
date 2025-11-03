@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -12,46 +14,82 @@ class BottomBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(NavigationController());
     return Scaffold(
+      extendBody: true,
+      body: Obx(() => controller.screens[controller.selectedIndex.value]),
       bottomNavigationBar: Obx(
-        () => NavigationBar(
-          surfaceTintColor: AppColors.kBackgroundColor,
-          backgroundColor: AppColors.kBackgroundColor,
-          shadowColor: AppColors.kBackgroundColor,
-          indicatorColor: AppColors.kBackgroundColor,
-          height: 40.h,
-          elevation: 0,
-          labelBehavior: NavigationDestinationLabelBehavior.alwaysHide,
-          selectedIndex: controller.selectedIndex.value,
-          onDestinationSelected: (index) =>
-              controller.selectedIndex.value = index,
-          destinations: const [
-            NavigationDestination(
-              icon: Icon(Iconsax.home, color: AppColors.kBlackColor),
-              selectedIcon: Icon(Iconsax.home_15, color: AppColors.kBlackColor),
-              label: '',
-            ),
-            NavigationDestination(
-              icon: Icon(Iconsax.search_normal_1, color: AppColors.kBlackColor),
-              label: '',
-            ),
-            NavigationDestination(
-              icon: Icon(Iconsax.sms, color: AppColors.kBlackColor),
-              label: '',
-            ),
-            NavigationDestination(
-              icon: Icon(Iconsax.user, color: AppColors.kBlackColor),
-              label: '',
-            )
-          ],
+        () => Container(
+          margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 25.h),
+          padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
+          decoration: BoxDecoration(
+            color: AppColors.kBlackColor,
+            borderRadius: BorderRadius.circular(40.r),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.15),
+                blurRadius: 15,
+                offset: const Offset(0, 8),
+              ),
+            ],
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: [
+              _buildNavItem(
+                icon: Iconsax.home,
+                selectedIcon: Iconsax.home_15,
+                index: 0,
+                controller: controller,
+              ),
+              _buildNavItem(
+                icon: Iconsax.location,
+                selectedIcon: Iconsax.location,
+                index: 1,
+                controller: controller,
+              ),
+              _buildNavItem(
+                icon: Iconsax.heart,
+                selectedIcon: Iconsax.heart,
+                index: 2,
+                controller: controller,
+              ),
+              _buildNavItem(
+                icon: Iconsax.user,
+                selectedIcon: Iconsax.user,
+                index: 3,
+                controller: controller,
+              ),
+            ],
+          ),
         ),
       ),
-      body: Obx(() => controller.screens[controller.selectedIndex.value]),
+    );
+  }
+
+  Widget _buildNavItem({
+    required IconData icon,
+    required IconData selectedIcon,
+    required int index,
+    required NavigationController controller,
+  }) {
+    final isSelected = controller.selectedIndex.value == index;
+    return GestureDetector(
+      onTap: () => controller.selectedIndex.value = index,
+      child: Container(
+        padding: EdgeInsets.all(isSelected ? 8.w : 6.w),
+        decoration: BoxDecoration(
+          color: isSelected ? AppColors.kWhiteColor : Colors.transparent,
+          borderRadius: BorderRadius.circular(50.r),
+        ),
+        child: Icon(
+          isSelected ? selectedIcon : icon,
+          color: isSelected ? AppColors.kBlackColor : AppColors.kWhiteColor,
+          size: 24.sp,
+        ),
+      ),
     );
   }
 }
 
-// whenever setState({}) is called, it redraws everything
-// that is why we are using GetX controller and stateless widget
 class NavigationController extends GetxController {
   final Rx<int> selectedIndex = 0.obs;
 
