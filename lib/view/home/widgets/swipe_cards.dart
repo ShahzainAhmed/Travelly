@@ -106,18 +106,18 @@ class _SwipeCardsState extends State<SwipeCards> {
                 ),
               ),
 
-              /// Slide-to-unlock "See More"
+              // Slide-to-Explore
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
                   padding:
-                      EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
+                      EdgeInsets.symmetric(vertical: 12.h, horizontal: 20.w),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(50.r),
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
                       child: Container(
-                        height: 42.h,
+                        height: 44.h,
                         width: Get.width,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(50.r),
@@ -172,6 +172,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                                 },
                                 child: CircleIcon(
                                   icon: Icons.arrow_forward_ios,
+                                  radius: 21.h,
                                 ),
                               ),
                             ),

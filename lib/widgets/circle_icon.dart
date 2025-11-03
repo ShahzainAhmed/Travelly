@@ -7,12 +7,15 @@ class CircleIcon extends StatelessWidget {
   final Color? color;
   final double? iconSize;
   final IconData icon;
+  final double? radius;
+
   const CircleIcon({
     super.key,
     this.onTap,
     this.color,
     this.iconSize,
     required this.icon,
+    this.radius,
   });
 
   @override
@@ -21,7 +24,7 @@ class CircleIcon extends StatelessWidget {
       onTap: onTap,
       child: CircleAvatar(
         backgroundColor: AppColors.kWhiteColor,
-        radius: 20.h,
+        radius: radius ?? 20.h,
         child: Icon(
           icon,
           color: color ?? AppColors.kBlackColor,
