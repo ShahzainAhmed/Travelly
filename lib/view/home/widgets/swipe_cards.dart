@@ -1,9 +1,11 @@
 // ignore_for_file: deprecated_member_use
 
 import 'dart:ui';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
 import 'package:travel_bali/widgets/circle_icon.dart';
@@ -73,11 +75,29 @@ class _SwipeCardsState extends State<SwipeCards> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.only(left: 20.w, bottom: 60.h),
+                padding: EdgeInsets.only(
+                    left: 20.w, bottom: 60.h, right: 10.w, top: 10.h),
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.end,
+                  // mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Align(
+                      alignment: Alignment.topRight,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(50.r),
+                          border: Border.all(
+                            color: AppColors.kWhiteColor.withOpacity(0.5),
+                          ),
+                        ),
+                        padding: EdgeInsets.all(10),
+                        child: Icon(
+                          CupertinoIcons.heart,
+                          color: AppColors.kWhiteColor,
+                        ),
+                      ),
+                    ),
+                    Spacer(),
                     Text(
                       "Indonesia",
                       style: AppTypography.interMedium(14)
@@ -130,14 +150,11 @@ class _SwipeCardsState extends State<SwipeCards> {
                               child: AnimatedOpacity(
                                 opacity: dragPosition > 100 ? 0.3 : 1,
                                 duration: const Duration(milliseconds: 200),
-                                child: Text(
-                                  "Slide to Explore",
-                                  style: AppTypography.interBold(12)
-                                      .copyWith(color: AppColors.kWhiteColor),
-                                ),
+                                child: Text("   Slide to Explore",
+                                    style: AppTypography.interBold(12).copyWith(
+                                        color: AppColors.kWhiteColor)),
                               ),
                             ),
-
                             // Draggable circle icon
                             Positioned(
                               left: dragPosition,
