@@ -1,8 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:travel_bali/resources/app_assets.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
+import 'package:travel_bali/widgets/circle_icon.dart';
+import 'package:travel_bali/widgets/star_rating.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key});
@@ -10,10 +14,24 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            CircleIcon(
+              icon: Icons.arrow_back_ios_new,
+              onTap: () => Get.back(),
+            ),
+            CircleIcon(icon: CupertinoIcons.heart, iconSize: 24)
+          ],
+        ),
+      ),
       body: Stack(
         children: [
           Container(
-            height: 400.h,
+            height: 250.h,
             decoration: (BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(AppAssets.pic2),
@@ -25,7 +43,7 @@ class DetailScreen extends StatelessWidget {
             alignment: Alignment.bottomCenter,
             child: Container(
               padding: EdgeInsets.only(left: 30.w, right: 30.w, top: 30.h),
-              height: 400.h,
+              height: Get.height * 0.7,
               decoration: BoxDecoration(
                 color: AppColors.kBackgroundColor,
                 borderRadius: BorderRadius.only(
@@ -44,10 +62,7 @@ class DetailScreen extends StatelessWidget {
                           "Bali",
                           style: AppTypography.interBold(20),
                         ),
-                        Text(
-                          "5.0",
-                          style: AppTypography.interMedium(14),
-                        ),
+                        StarRating(title: "5.0", color: AppColors.kGreyColor),
                       ],
                     ),
                     SizedBox(height: 10.h),
@@ -120,7 +135,7 @@ class DetailScreen extends StatelessWidget {
                 ),
               ),
             ),
-          )
+          ),
         ],
       ),
     );

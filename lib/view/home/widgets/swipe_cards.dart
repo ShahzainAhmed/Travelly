@@ -7,6 +7,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
+import 'package:travel_bali/widgets/circle_icon.dart';
+import 'package:travel_bali/widgets/star_rating.dart';
 
 class SwipeCards extends StatelessWidget {
   final VoidCallback onTap;
@@ -86,29 +88,7 @@ class SwipeCards extends StatelessWidget {
                       SizedBox(height: 6.h),
                       Row(
                         children: [
-                          Container(
-                            padding: EdgeInsets.symmetric(
-                                horizontal: 12.w, vertical: 4.h),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: AppColors.kGreyColor),
-                              borderRadius: BorderRadius.circular(50.r),
-                            ),
-                            child: Row(
-                              children: [
-                                Icon(
-                                  Icons.star_outline_outlined,
-                                  color: AppColors.kWhiteColor,
-                                  size: 14.sp,
-                                ),
-                                SizedBox(width: 6.w),
-                                Text(
-                                  rating.toString(),
-                                  style: AppTypography.interMedium(10)
-                                      .copyWith(color: AppColors.kWhiteColor),
-                                ),
-                              ],
-                            ),
-                          ),
+                          StarRating(title: rating.toString()),
                           SizedBox(width: 10.w),
                           Text(
                             "217 Reviews",
@@ -150,15 +130,8 @@ class SwipeCards extends StatelessWidget {
                               ),
                               Positioned(
                                 right: 0.w,
-                                child: CircleAvatar(
-                                  backgroundColor: AppColors.kWhiteColor,
-                                  radius: 20.h,
-                                  child: Icon(
-                                    Icons.arrow_forward_ios,
-                                    color: AppColors.kBlackColor,
-                                    size: 16.sp,
-                                  ),
-                                ),
+                                child:
+                                    CircleIcon(icon: Icons.arrow_forward_ios),
                               ),
                             ],
                           ),
@@ -167,26 +140,6 @@ class SwipeCards extends StatelessWidget {
                     ),
                   ),
                 )
-                // Positioned(
-                //   bottom: 16.h,
-                //   left: 16.w,
-                //   child: Container(
-                //     padding:
-                //         EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
-                //     decoration: BoxDecoration(
-                //       color: Colors.white.withOpacity(0.7),
-                //       borderRadius: BorderRadius.circular(20),
-                //     ),
-                //     child: Text(
-                //       "From AED $price",
-                //       style: TextStyle(
-                //         fontSize: 14.sp,
-                //         fontWeight: FontWeight.w500,
-                //         color: Colors.black,
-                //       ),
-                //     ),
-                //   ),
-                // ),
               ],
             ),
           ),
