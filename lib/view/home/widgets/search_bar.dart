@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,11 +29,9 @@ class SearchbarWidget extends StatelessWidget {
         child: TextField(
           decoration: InputDecoration(
             prefixIcon: const Icon(CupertinoIcons.search),
-            suffixIcon: Container(
-              decoration: BoxDecoration(
-                color: AppColors.kBlackColor,
-                borderRadius: BorderRadius.circular(100.r),
-              ),
+            suffixIcon: CircleAvatar(
+              radius: 23.r,
+              backgroundColor: AppColors.kBlackColor,
               child: Icon(Icons.filter_list, color: AppColors.kWhiteColor),
             ),
             hintText: "Search",
