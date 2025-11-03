@@ -5,7 +5,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
 import 'package:travel_bali/widgets/circle_icon.dart';
@@ -137,6 +136,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
                       child: Container(
+                        padding: EdgeInsets.symmetric(horizontal: 4.w),
                         height: 43.h,
                         width: Get.width,
                         decoration: BoxDecoration(
@@ -189,7 +189,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                                 },
                                 child: CircleIcon(
                                   icon: Icons.arrow_forward_ios,
-                                  radius: 20.h,
+                                  radius: 18.h,
                                 ),
                               ),
                             ),
