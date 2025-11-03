@@ -13,6 +13,7 @@ class SwipeCards extends StatelessWidget {
   final String image;
   final String price;
   final String title;
+  final double rating;
 
   const SwipeCards({
     super.key,
@@ -20,6 +21,7 @@ class SwipeCards extends StatelessWidget {
     required this.onTap,
     required this.price,
     required this.title,
+    required this.rating,
   });
 
   @override
@@ -29,7 +31,7 @@ class SwipeCards extends StatelessWidget {
       child: Align(
         alignment: Alignment.topCenter,
         child: Container(
-          height: 320.h,
+          height: 300.h,
           width: 260.w,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(25),
@@ -100,7 +102,7 @@ class SwipeCards extends StatelessWidget {
                                 ),
                                 SizedBox(width: 6.w),
                                 Text(
-                                  "4.8",
+                                  rating.toString(),
                                   style: AppTypography.interMedium(10)
                                       .copyWith(color: AppColors.kWhiteColor),
                                 ),

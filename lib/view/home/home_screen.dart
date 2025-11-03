@@ -28,6 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     List<Widget> cards = cardList
         .map((card) => SwipeCards(
+              rating: card.rating,
               title: card.title,
               image: card.image,
               price: card.price,
@@ -82,7 +83,6 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             SizedBox(height: 10.h),
             CategoriesTabbar(),
-            SizedBox(height: 20.h),
             Flexible(
               child: CardSwiper(
                 backCardOffset: const Offset(0, 0),
