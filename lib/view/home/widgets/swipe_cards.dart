@@ -35,157 +35,154 @@ class _SwipeCardsState extends State<SwipeCards> {
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: widget.onTap,
-      child: Align(
-        alignment: Alignment.topCenter,
-        child: Container(
-          height: 300.h,
-          width: 260.w,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(25),
-            boxShadow: [
-              BoxShadow(
-                color: AppColors.kBlackColor.withOpacity(0.4),
-                blurRadius: 10,
-                offset: const Offset(0, 5),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(25.r),
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(widget.image, fit: BoxFit.cover),
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Container(
-                    height: 200.h,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.bottomCenter,
-                        end: Alignment.topCenter,
-                        colors: [
-                          AppColors.kBlackColor.withOpacity(0.8),
-                          Colors.transparent,
-                        ],
-                      ),
+    return Align(
+      alignment: Alignment.topCenter,
+      child: Container(
+        height: 300.h,
+        width: 260.w,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(25),
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.kBlackColor.withOpacity(0.4),
+              blurRadius: 10,
+              offset: const Offset(0, 5),
+            ),
+          ],
+        ),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(25.r),
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(widget.image, fit: BoxFit.cover),
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Container(
+                  height: 200.h,
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.bottomCenter,
+                      end: Alignment.topCenter,
+                      colors: [
+                        AppColors.kBlackColor.withOpacity(0.8),
+                        Colors.transparent,
+                      ],
                     ),
                   ),
                 ),
-                Padding(
-                  padding: EdgeInsets.only(left: 20.w, bottom: 60.h),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Indonesia",
-                        style: AppTypography.interMedium(14)
-                            .copyWith(color: AppColors.kWhiteColor),
-                      ),
-                      SizedBox(height: 6.h),
-                      Text(
-                        widget.title,
-                        style: AppTypography.interExtraBold(16)
-                            .copyWith(color: AppColors.kWhiteColor),
-                      ),
-                      SizedBox(height: 6.h),
-                      Row(
-                        children: [
-                          StarRating(title: widget.rating.toString()),
-                          SizedBox(width: 10.w),
-                          Text(
-                            "217 Reviews",
-                            style: AppTypography.interMedium(10)
-                                .copyWith(color: AppColors.kWhiteColor),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 6.h),
-                    ],
-                  ),
+              ),
+              Padding(
+                padding: EdgeInsets.only(left: 20.w, bottom: 60.h),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Indonesia",
+                      style: AppTypography.interMedium(14)
+                          .copyWith(color: AppColors.kWhiteColor),
+                    ),
+                    SizedBox(height: 6.h),
+                    Text(
+                      widget.title,
+                      style: AppTypography.interExtraBold(16)
+                          .copyWith(color: AppColors.kWhiteColor),
+                    ),
+                    SizedBox(height: 6.h),
+                    Row(
+                      children: [
+                        StarRating(title: widget.rating.toString()),
+                        SizedBox(width: 10.w),
+                        Text(
+                          "217 Reviews",
+                          style: AppTypography.interMedium(10)
+                              .copyWith(color: AppColors.kWhiteColor),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: 6.h),
+                  ],
                 ),
+              ),
 
-                /// Slide-to-unlock "See More"
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(50.r),
-                      child: BackdropFilter(
-                        filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
-                        child: Container(
-                          height: 42.h,
-                          width: Get.width,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(50.r),
-                            color: AppColors.kWhiteColor.withOpacity(0.25),
-                          ),
-                          child: Stack(
-                            alignment: Alignment.centerLeft,
-                            children: [
-                              Center(
-                                child: AnimatedOpacity(
-                                  opacity: dragPosition > 100 ? 0.3 : 1,
-                                  duration: const Duration(milliseconds: 200),
-                                  child: Text(
-                                    "Slide to Explore",
-                                    style: AppTypography.interBold(12)
-                                        .copyWith(color: AppColors.kWhiteColor),
-                                  ),
+              /// Slide-to-unlock "See More"
+              Align(
+                alignment: Alignment.bottomCenter,
+                child: Padding(
+                  padding:
+                      EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(50.r),
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
+                      child: Container(
+                        height: 42.h,
+                        width: Get.width,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(50.r),
+                          color: AppColors.kWhiteColor.withOpacity(0.25),
+                        ),
+                        child: Stack(
+                          alignment: Alignment.centerLeft,
+                          children: [
+                            Center(
+                              child: AnimatedOpacity(
+                                opacity: dragPosition > 100 ? 0.3 : 1,
+                                duration: const Duration(milliseconds: 200),
+                                child: Text(
+                                  "Slide to Explore",
+                                  style: AppTypography.interBold(12)
+                                      .copyWith(color: AppColors.kWhiteColor),
                                 ),
                               ),
+                            ),
 
-                              // Draggable circle icon
-                              Positioned(
-                                left: dragPosition,
-                                child: GestureDetector(
-                                  onHorizontalDragUpdate: (details) {
+                            // Draggable circle icon
+                            Positioned(
+                              left: dragPosition,
+                              child: GestureDetector(
+                                onHorizontalDragUpdate: (details) {
+                                  setState(() {
+                                    dragPosition += details.delta.dx;
+                                    dragPosition = dragPosition.clamp(
+                                        0.0, Get.width * 0.75 - 40.w);
+                                  });
+                                },
+                                onHorizontalDragEnd: (details) {
+                                  if (dragPosition > Get.width * 0.5 - 60.w) {
+                                    // If dragged enough, trigger action
                                     setState(() {
-                                      dragPosition += details.delta.dx;
-                                      dragPosition = dragPosition.clamp(
-                                          0.0, Get.width * 0.75 - 40.w);
+                                      unlocked = true;
                                     });
-                                  },
-                                  onHorizontalDragEnd: (details) {
-                                    if (dragPosition > Get.width * 0.5 - 60.w) {
-                                      // If dragged enough, trigger action
-                                      setState(() {
-                                        unlocked = true;
-                                      });
-                                      widget.onTap();
-                                    }
-                                    // Reset position
-                                    Future.delayed(
-                                      const Duration(milliseconds: 300),
-                                      () {
-                                        if (mounted) {
-                                          setState(() {
-                                            dragPosition = 0;
-                                            unlocked = false;
-                                          });
-                                        }
-                                      },
-                                    );
-                                  },
-                                  child: CircleIcon(
-                                    icon: Icons.arrow_forward_ios,
-                                  ),
+                                    widget.onTap();
+                                  }
+                                  // Reset position
+                                  Future.delayed(
+                                    const Duration(milliseconds: 300),
+                                    () {
+                                      if (mounted) {
+                                        setState(() {
+                                          dragPosition = 0;
+                                          unlocked = false;
+                                        });
+                                      }
+                                    },
+                                  );
+                                },
+                                child: CircleIcon(
+                                  icon: Icons.arrow_forward_ios,
                                 ),
                               ),
-                            ],
-                          ),
+                            ),
+                          ],
                         ),
                       ),
                     ),
                   ),
-                )
-              ],
-            ),
+                ),
+              )
+            ],
           ),
         ),
       ),
