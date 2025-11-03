@@ -16,7 +16,7 @@ class DetailScreen extends StatelessWidget {
             height: 400.h,
             decoration: (BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(AppAssets.pic1),
+                image: AssetImage(AppAssets.pic2),
                 fit: BoxFit.cover,
               ),
             )),
@@ -96,7 +96,7 @@ class DetailScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14.r),
                               image: DecorationImage(
-                                image: AssetImage(AppAssets.pic1),
+                                image: AssetImage(AppAssets.pic2),
                                 fit: BoxFit.cover,
                               ),
                             ),
