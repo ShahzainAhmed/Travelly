@@ -137,7 +137,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                     child: BackdropFilter(
                       filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
                       child: Container(
-                        height: 44.h,
+                        height: 43.h,
                         width: Get.width,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(50.r),
@@ -189,7 +189,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                                 },
                                 child: CircleIcon(
                                   icon: Icons.arrow_forward_ios,
-                                  radius: 21.h,
+                                  radius: 20.h,
                                 ),
                               ),
                             ),
