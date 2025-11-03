@@ -148,7 +148,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                           children: [
                             Center(
                               child: AnimatedOpacity(
-                                opacity: dragPosition > 100 ? 0.3 : 1,
+                                opacity: dragPosition > 100 ? 0.0 : 1,
                                 duration: const Duration(milliseconds: 200),
                                 child: Text("   Slide to Explore",
                                     style: AppTypography.interBold(12).copyWith(
