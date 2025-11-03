@@ -10,6 +10,7 @@ import 'package:travel_bali/resources/app_assets.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
 import 'package:travel_bali/routes/app_routes.dart';
+import 'package:travel_bali/view/home/widgets/categories_tabbar.dart';
 import 'package:travel_bali/view/home/widgets/search_bar.dart';
 import 'package:travel_bali/view/home/widgets/swipe_cards.dart';
 
@@ -21,11 +22,13 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  int _currentIndex = 0;
+  int currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
     List<Widget> cards = cardList
         .map((card) => SwipeCards(
+              title: card.title,
               image: card.image,
               price: card.price,
               onTap: () {
@@ -78,32 +81,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: AppTypography.interBold(18)),
             ),
             SizedBox(height: 10.h),
-            SizedBox(
-              height: 28.h,
-              child: ListView.separated(
-                separatorBuilder: (context, index) => SizedBox(width: 10.w),
-                scrollDirection: Axis.horizontal,
-                physics: BouncingScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: 20.w),
-                itemCount: 6,
-                itemBuilder: (context, index) {
-                  return Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20.w),
-                    decoration: BoxDecoration(
-                      color: AppColors.kBlackColor,
-                      borderRadius: BorderRadius.circular(100.r),
-                    ),
-                    child: Center(
-                      child: Text(
-                        "Asia",
-                        style: AppTypography.interMedium(12)
-                            .copyWith(color: AppColors.kWhiteColor),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
+            CategoriesTabbar(),
             SizedBox(height: 20.h),
             Flexible(
               child: CardSwiper(
@@ -113,7 +91,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 onSwipe: (previousIndex, currentIndex, direction) {
                   if (currentIndex != null && currentIndex < cardList.length) {
                     setState(() {
-                      _currentIndex = currentIndex;
+                      currentIndex = currentIndex;
                     });
                   }
                   return true;

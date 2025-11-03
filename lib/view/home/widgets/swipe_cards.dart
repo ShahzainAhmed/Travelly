@@ -12,12 +12,14 @@ class SwipeCards extends StatelessWidget {
   final VoidCallback onTap;
   final String image;
   final String price;
+  final String title;
 
   const SwipeCards({
     super.key,
     required this.image,
     required this.onTap,
     required this.price,
+    required this.title,
   });
 
   @override
@@ -49,21 +51,76 @@ class SwipeCards extends StatelessWidget {
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Container(
-                    height: 120.h,
+                    height: 200.h,
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
                         colors: [
-                          Colors.black.withOpacity(0.4),
+                          AppColors.kBlackColor.withOpacity(0.8),
                           Colors.transparent,
                         ],
                       ),
                     ),
                   ),
                 ),
+                Padding(
+                  padding: EdgeInsets.only(left: 20.w, bottom: 60.h),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Indonesia",
+                        style: AppTypography.interMedium(14)
+                            .copyWith(color: AppColors.kWhiteColor),
+                      ),
+                      SizedBox(height: 6.h),
+                      Text(
+                        title,
+                        style: AppTypography.interExtraBold(16)
+                            .copyWith(color: AppColors.kWhiteColor),
+                      ),
+                      SizedBox(height: 6.h),
+                      Row(
+                        children: [
+                          Container(
+                            padding: EdgeInsets.symmetric(
+                                horizontal: 12.w, vertical: 4.h),
+                            decoration: BoxDecoration(
+                              border: Border.all(color: AppColors.kGreyColor),
+                              borderRadius: BorderRadius.circular(50.r),
+                            ),
+                            child: Row(
+                              children: [
+                                Icon(
+                                  Icons.star_outline_outlined,
+                                  color: AppColors.kWhiteColor,
+                                  size: 14.sp,
+                                ),
+                                SizedBox(width: 6.w),
+                                Text(
+                                  "4.8",
+                                  style: AppTypography.interMedium(10)
+                                      .copyWith(color: AppColors.kWhiteColor),
+                                ),
+                              ],
+                            ),
+                          ),
+                          SizedBox(width: 10.w),
+                          Text(
+                            "217 Reviews",
+                            style: AppTypography.interMedium(10)
+                                .copyWith(color: AppColors.kWhiteColor),
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: 6.h),
+                    ],
+                  ),
+                ),
 
-                // Optional category tag
+                // See More Container
                 Align(
                   alignment: Alignment.bottomCenter,
                   child: Padding(
@@ -97,7 +154,7 @@ class SwipeCards extends StatelessWidget {
                                   child: Icon(
                                     Icons.arrow_forward_ios,
                                     color: AppColors.kBlackColor,
-                                    size: 14.sp,
+                                    size: 16.sp,
                                   ),
                                 ),
                               ),
