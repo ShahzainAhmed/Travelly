@@ -22,7 +22,7 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Travel Bali',
+          title: 'Travelly',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
           initialRoute: AppRoutes.splashScreen,

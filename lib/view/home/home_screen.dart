@@ -57,9 +57,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         "Hello, Shahzain",
                         style: AppTypography.interExtraBold(18),
                       ),
+                      SizedBox(height: 4.h),
                       Text(
-                        "Welcome to Bali",
-                        style: AppTypography.interMedium(15)
+                        "Welcome to Travelly",
+                        style: AppTypography.interMedium(12)
                             .copyWith(color: AppColors.kGreyColor),
                       ),
                     ],
