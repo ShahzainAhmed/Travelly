@@ -28,6 +28,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     List<Widget> cards = cardList
         .map((card) => SwipeCards(
+              reviews: card.reviews,
               country: card.country,
               rating: card.rating,
               title: card.title,

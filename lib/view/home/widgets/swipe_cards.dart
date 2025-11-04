@@ -17,6 +17,7 @@ class SwipeCards extends StatefulWidget {
   final String price;
   final String title;
   final double rating;
+  final String reviews;
 
   const SwipeCards({
     super.key,
@@ -26,6 +27,7 @@ class SwipeCards extends StatefulWidget {
     required this.title,
     required this.rating,
     required this.country,
+    required this.reviews,
   });
 
   @override
@@ -116,7 +118,7 @@ class _SwipeCardsState extends State<SwipeCards> {
                         StarRating(title: widget.rating.toString()),
                         SizedBox(width: 10.w),
                         Text(
-                          "217 Reviews",
+                          "${widget.reviews} Reviews",
                           style: AppTypography.interMedium(10)
                               .copyWith(color: AppColors.kWhiteColor),
                         ),

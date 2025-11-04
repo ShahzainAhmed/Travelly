@@ -9,6 +9,7 @@ class CardModel {
   final String category;
   final String price;
   final String country;
+  final String reviews;
 
   CardModel({
     required this.title,
@@ -19,6 +20,7 @@ class CardModel {
     required this.price,
     required this.country,
     required this.detailImage,
+    required this.reviews,
   });
 }
 
@@ -33,6 +35,7 @@ List<CardModel> cardList = [
     category: "Cultural Site",
     price: "120",
     country: "Indonesia",
+    reviews: "234",
   ),
   CardModel(
     title: "Tokyo Tower",
@@ -44,6 +47,7 @@ List<CardModel> cardList = [
     category: "Landmark",
     price: "60",
     country: "Japan",
+    reviews: "300",
   ),
   CardModel(
     title: "Eiffel Tower",
@@ -51,10 +55,11 @@ List<CardModel> cardList = [
         "The most famous landmark in Paris offering stunning skyline views.",
     image: AppAssets.pic5,
     detailImage: AppAssets.pic5Detail,
-    rating: 4.9,
+    rating: 4.8,
     category: "Landmark",
     price: "150",
     country: "France",
+    reviews: "189",
   ),
   CardModel(
     title: "Colosseum",
@@ -62,10 +67,11 @@ List<CardModel> cardList = [
         "Ancient amphitheater in Rome known for its grand architecture and history.",
     image: AppAssets.pic7,
     detailImage: AppAssets.pic7Detail,
-    rating: 4.8,
+    rating: 4.6,
     category: "Historical Site",
     price: "90",
     country: "Italy",
+    reviews: "215",
   ),
   CardModel(
     title: "Mount Batur",
@@ -73,10 +79,11 @@ List<CardModel> cardList = [
         "A scenic active volcano offering sunrise hikes and breathtaking views.",
     image: AppAssets.pic2,
     detailImage: AppAssets.pic2Detail,
-    rating: 4.8,
+    rating: 4.5,
     category: "Nature",
     price: "80",
     country: "Indonesia",
+    reviews: "142",
   ),
   CardModel(
     title: "Arashiyama Bamboo Grove",
@@ -84,10 +91,11 @@ List<CardModel> cardList = [
         "A magical bamboo forest in Kyoto that offers peaceful walking paths.",
     image: AppAssets.pic4,
     detailImage: AppAssets.pic4Detail,
-    rating: 4.8,
+    rating: 4.4,
     category: "Nature",
     price: "50",
     country: "Japan",
+    reviews: "178",
   ),
   CardModel(
     title: "Louvre Museum",
@@ -95,10 +103,11 @@ List<CardModel> cardList = [
         "Home to thousands of artworks including the Mona Lisa and Venus de Milo.",
     image: AppAssets.pic6,
     detailImage: AppAssets.pic6Detail,
-    rating: 4.9,
+    rating: 4.3,
     category: "Museum",
     price: "130",
     country: "France",
+    reviews: "290",
   ),
   CardModel(
     title: "Venice Canals",
@@ -106,9 +115,10 @@ List<CardModel> cardList = [
         "Romantic waterways offering gondola rides and picturesque bridges.",
     image: AppAssets.pic8,
     detailImage: AppAssets.pic8Detail,
-    rating: 4.9,
+    rating: 4.2,
     category: "Attraction",
     price: "110",
     country: "Italy",
+    reviews: "202",
   ),
 ];
