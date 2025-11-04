@@ -1,7 +1,9 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
+import 'package:travel_bali/models/card_model.dart';
 import 'package:travel_bali/resources/app_assets.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
@@ -13,6 +15,7 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cardData = Get.arguments as CardModel;
     return Scaffold(
       extendBodyBehindAppBar: true,
       appBar: AppBar(
@@ -34,7 +37,7 @@ class DetailScreen extends StatelessWidget {
             height: 250.h,
             decoration: (BoxDecoration(
               image: DecorationImage(
-                image: AssetImage(AppAssets.pic2),
+                image: AssetImage(cardData.detailImage),
                 fit: BoxFit.cover,
               ),
             )),
@@ -59,15 +62,17 @@ class DetailScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text(
-                          "Bali",
+                          cardData.title,
                           style: AppTypography.interBold(20),
                         ),
-                        StarRating(title: "5.0", color: AppColors.kGreyColor),
+                        StarRating(
+                            title: cardData.rating.toString(),
+                            color: AppColors.kGreyColor),
                       ],
                     ),
                     SizedBox(height: 10.h),
                     Text(
-                      "Bali offers a perfect mix of culture, nature, and adventure. From serence beaches and ...",
+                      cardData.description,
                       style: AppTypography.interLight(12),
                     ),
                     SizedBox(height: 20.h),
@@ -104,7 +109,7 @@ class DetailScreen extends StatelessWidget {
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(14.r),
                               image: DecorationImage(
-                                image: AssetImage(AppAssets.pic2),
+                                image: AssetImage(cardData.detailImage),
                                 fit: BoxFit.cover,
                               ),
                             ),
