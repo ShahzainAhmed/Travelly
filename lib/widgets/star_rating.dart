@@ -16,9 +16,9 @@ class StarRating extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: 12.w, vertical: 4.h),
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.5.h),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.kGreyColor),
+        border: Border.all(color: color ?? AppColors.kGreyColor),
         borderRadius: BorderRadius.circular(50.r),
       ),
       child: Row(
@@ -26,12 +26,12 @@ class StarRating extends StatelessWidget {
           Icon(
             Iconsax.star,
             color: color ?? AppColors.kWhiteColor,
-            size: 14.sp,
+            size: 13.sp,
           ),
-          SizedBox(width: 6.w),
+          SizedBox(width: 4.w),
           Text(
             title,
-            style: AppTypography.interMedium(10)
+            style: AppTypography.interMedium(9)
                 .copyWith(color: color ?? AppColors.kWhiteColor),
           ),
         ],

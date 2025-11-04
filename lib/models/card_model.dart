@@ -86,7 +86,7 @@ List<CardModel> cardList = [
     reviews: "142",
   ),
   CardModel(
-    title: "Arashiyama Bamboo Grove",
+    title: "Bamboo Grove",
     description:
         "A magical bamboo forest in Kyoto that offers peaceful walking paths.",
     image: AppAssets.pic4,

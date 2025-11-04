@@ -138,14 +138,14 @@ class _SwipeCardsState extends State<SwipeCards> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(50.r),
                     child: BackdropFilter(
-                      filter: ImageFilter.blur(sigmaX: 3.0, sigmaY: 3.0),
+                      filter: ImageFilter.blur(sigmaX: 2.0, sigmaY: 2.0),
                       child: Container(
                         padding: EdgeInsets.symmetric(horizontal: 4.w),
                         height: 43.h,
                         width: Get.width,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(50.r),
-                          color: AppColors.kWhiteColor.withOpacity(0.25),
+                          color: AppColors.kWhiteColor.withOpacity(0.15),
                         ),
                         child: Stack(
                           alignment: Alignment.centerLeft,

@@ -1,12 +1,13 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:get/get.dart';
 import 'package:travel_bali/models/card_model.dart';
-import 'package:travel_bali/resources/app_assets.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
+import 'package:travel_bali/view/detail/widgets/upcoming_tours_widget.dart';
 import 'package:travel_bali/widgets/circle_icon.dart';
 import 'package:travel_bali/widgets/star_rating.dart';
 
@@ -45,7 +46,7 @@ class DetailScreen extends StatelessWidget {
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
-              padding: EdgeInsets.only(left: 30.w, right: 30.w, top: 30.h),
+              padding: EdgeInsets.only(top: 30.h),
               height: Get.height * 0.7,
               decoration: BoxDecoration(
                 color: AppColors.kBackgroundColor,
@@ -58,77 +59,68 @@ class DetailScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          cardData.title,
-                          style: AppTypography.interBold(20),
-                        ),
-                        StarRating(
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 30.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            cardData.title,
+                            style: AppTypography.interExtraBold(18),
+                          ),
+                          StarRating(
                             title: cardData.rating.toString(),
-                            color: AppColors.kGreyColor),
-                      ],
+                            color: AppColors.kGreyColor,
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(height: 10.h),
-                    Text(
-                      cardData.description,
-                      style: AppTypography.interLight(12),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 30.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            cardData.country,
+                            style: AppTypography.interBold(14),
+                          ),
+                          Text(
+                            "${cardData.reviews} Reviews",
+                            style: AppTypography.interBold(12),
+                          ),
+                        ],
+                      ),
                     ),
                     SizedBox(height: 20.h),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          "Upcoming tours",
-                          style: AppTypography.interBold(18),
-                        ),
-                        Text(
-                          "See all",
-                          style: AppTypography.interMedium(12).copyWith(
-                            decoration: TextDecoration.underline,
-                          ),
-                        )
-                      ],
-                    ),
-                    SizedBox(height: 15.h),
-                    Container(
-                      padding:
-                          EdgeInsets.symmetric(horizontal: 6.w, vertical: 6.h),
-                      height: 200.h,
-                      width: 240.w,
-                      decoration: BoxDecoration(
-                        color: AppColors.kCategory4,
-                        borderRadius: BorderRadius.circular(20.r),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 30.w),
+                      child: Text(
+                        cardData.description,
+                        style: AppTypography.interMedium(12),
                       ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                    ),
+                    SizedBox(height: 40.h),
+                    Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 30.w),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Container(
-                            height: 120.h,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(14.r),
-                              image: DecorationImage(
-                                image: AssetImage(cardData.detailImage),
-                                fit: BoxFit.cover,
-                              ),
+                          Text(
+                            "Upcoming tours",
+                            style: AppTypography.interBold(18),
+                          ),
+                          Text(
+                            "See all",
+                            style: AppTypography.interMedium(12).copyWith(
+                              decoration: TextDecoration.underline,
                             ),
-                          ),
-                          Text(
-                            "Iconic Bali",
-                            style: AppTypography.interBold(16),
-                          ),
-                          Text(
-                            "7 Days - from \$659/person",
-                            style: AppTypography.interMedium(10),
-                          ),
-                          Text(
-                            "Star 5.0 213 Reviews",
-                            style: AppTypography.interMedium(10),
                           )
                         ],
                       ),
-                    )
+                    ),
+                    SizedBox(height: 20.h),
+                    UpcomingToursWidget(),
                   ],
                 ),
               ),
