@@ -14,7 +14,7 @@ class _CategoriesTabbarState extends State<CategoriesTabbar> {
   int isSelectedIndex = 0;
 
   List<String> categoriesList = [
-    "Asia",
+    "All",
     "Europe",
     "South America",
     "North America",

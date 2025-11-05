@@ -76,10 +76,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   Column(
                     children: [
-                      CircleAvatar(
-                        radius: 24.r,
-                        backgroundImage: const AssetImage(AppAssets.profilePic),
-                      ),
+                      Container(
+                        height: 40.h,
+                        width: 40.h,
+                        decoration: BoxDecoration(
+                          boxShadow: [
+                            BoxShadow(
+                              color: AppColors.kBlackColor.withOpacity(0.1),
+                              blurRadius: 4,
+                              offset: const Offset(0, 2),
+                            )
+                          ],
+                          shape: BoxShape.circle,
+                          image: DecorationImage(
+                            fit: BoxFit.cover,
+                            image: AssetImage(AppAssets.profilePic),
+                          ),
+                        ),
+                      )
                     ],
                   )
                 ],
