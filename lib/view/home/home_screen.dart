@@ -23,11 +23,13 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   int currentIndex = 0;
+  CardModel? currentCard;
 
   @override
   Widget build(BuildContext context) {
     List<Widget> cards = cardList.asMap().entries.map((entry) {
       int index = entry.key;
+
       CardModel card = entry.value;
       return SwipeCards(
         reviews: card.reviews,
@@ -43,6 +45,9 @@ class _HomeScreenState extends State<HomeScreen> {
           });
         },
         onTap: () {
+          setState(() {
+            currentCard = cardList[index];
+          });
           Get.toNamed(AppRoutes.detailScreen, arguments: card);
         },
       );

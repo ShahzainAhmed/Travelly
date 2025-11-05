@@ -8,7 +8,8 @@ import 'package:travel_bali/resources/app_typography.dart';
 import 'package:travel_bali/widgets/circle_icon.dart';
 
 class UpcomingToursWidget extends StatelessWidget {
-  const UpcomingToursWidget({super.key});
+  final List<CardModel> upcomingCards;
+  const UpcomingToursWidget({super.key, required this.upcomingCards});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class UpcomingToursWidget extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 30.w),
         separatorBuilder: (context, index) => SizedBox(width: 14.w),
         scrollDirection: Axis.horizontal,
-        itemCount: cardList.length,
+        itemCount: upcomingCards.length,
         itemBuilder: (context, index) {
           return Padding(
             padding: EdgeInsets.only(bottom: 16.h),
@@ -47,7 +48,7 @@ class UpcomingToursWidget extends StatelessWidget {
                         topRight: Radius.circular(18.r),
                       ),
                       image: DecorationImage(
-                        image: AssetImage(cardList[index].image),
+                        image: AssetImage(upcomingCards[index].image),
                         fit: BoxFit.cover,
                       ),
                     ),
@@ -63,12 +64,12 @@ class UpcomingToursWidget extends StatelessWidget {
                           children: [
                             SizedBox(height: 4.h),
                             Text(
-                              cardList[index].title,
+                              upcomingCards[index].title,
                               style: AppTypography.interBold(14),
                             ),
                             SizedBox(height: 4.h),
                             Text(
-                              "from \$${cardList[index].price} / person",
+                              "from \$${upcomingCards[index].price} / person",
                               style: AppTypography.interMedium(10)
                                   .copyWith(color: AppColors.kGreyColor),
                             ),
@@ -82,12 +83,12 @@ class UpcomingToursWidget extends StatelessWidget {
                                 ),
                                 SizedBox(width: 4.w),
                                 Text(
-                                  cardList[index].rating.toString(),
+                                  upcomingCards[index].rating.toString(),
                                   style: AppTypography.interMedium(10),
                                 ),
                                 SizedBox(width: 10.w),
                                 Text(
-                                  "${cardList[index].reviews} Reviews",
+                                  "${upcomingCards[index].reviews} Reviews",
                                   style: AppTypography.interBold(10)
                                       .copyWith(color: AppColors.kGreyColor),
                                 ),

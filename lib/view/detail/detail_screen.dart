@@ -128,7 +128,11 @@ class DetailScreen extends StatelessWidget {
                       ),
                     ),
                     SizedBox(height: 20.h),
-                    UpcomingToursWidget(),
+                    UpcomingToursWidget(
+                      upcomingCards: cardList
+                          .where((card) => card.title != cardData.title)
+                          .toList(),
+                    ),
                   ],
                 ),
               ),
