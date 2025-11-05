@@ -31,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
     });
 
     // navigate after animation
-    Future.delayed(const Duration(hours: 3), () {
+    Future.delayed(const Duration(seconds: 3), () {
       Get.offNamed(AppRoutes.bottomNavigationBar);
     });
   }
