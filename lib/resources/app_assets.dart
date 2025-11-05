@@ -1,6 +1,8 @@
 class AppAssets {
   // Logo
   static const appLogo = 'assets/app_logo.png';
+  static const appLogo2 = 'assets/app_logo2.png';
+
 
   // Profile Pic
   static const profilePic = 'assets/profile.jpeg';
