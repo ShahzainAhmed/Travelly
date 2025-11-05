@@ -16,7 +16,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   double planeLeft = -300; // start off-screen (left)
-  double planeBottom = 200; // starting height
+  double planeBottom = 180; // starting height
 
   @override
   void initState() {
@@ -31,7 +31,7 @@ class _SplashScreenState extends State<SplashScreen> {
     });
 
     // navigate after animation
-    Future.delayed(const Duration(seconds: 3), () {
+    Future.delayed(const Duration(hours: 3), () {
       Get.offNamed(AppRoutes.bottomNavigationBar);
     });
   }
