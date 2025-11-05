@@ -10,6 +10,7 @@ class CardModel {
   final String price;
   final String country;
   final String reviews;
+  bool isLiked; // added
 
   CardModel({
     required this.title,
@@ -21,6 +22,7 @@ class CardModel {
     required this.country,
     required this.detailImage,
     required this.reviews,
+    this.isLiked = false,
   });
 }
 

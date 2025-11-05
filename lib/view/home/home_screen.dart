@@ -26,19 +26,28 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> cards = cardList
-        .map((card) => SwipeCards(
-              reviews: card.reviews,
-              country: card.country,
-              rating: card.rating,
-              title: card.title,
-              image: card.image,
-              price: card.price,
-              onTap: () {
-                Get.toNamed(AppRoutes.detailScreen, arguments: card);
-              },
-            ))
-        .toList();
+    List<Widget> cards = cardList.asMap().entries.map((entry) {
+      int index = entry.key;
+      CardModel card = entry.value;
+      return SwipeCards(
+        reviews: card.reviews,
+        country: card.country,
+        rating: card.rating,
+        title: card.title,
+        image: card.image,
+        price: card.price,
+        isLiked: card.isLiked,
+        onLikeToggle: (bool newValue) {
+          setState(() {
+            cardList[index].isLiked = newValue;
+          });
+        },
+        onTap: () {
+          Get.toNamed(AppRoutes.detailScreen, arguments: card);
+        },
+      );
+    }).toList();
+
     return Scaffold(
       body: Padding(
         padding: EdgeInsets.only(top: 60.h),

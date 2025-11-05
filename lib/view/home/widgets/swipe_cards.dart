@@ -5,6 +5,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:like_button/like_button.dart';
 import 'package:travel_bali/resources/app_colors.dart';
 import 'package:travel_bali/resources/app_typography.dart';
 import 'package:travel_bali/widgets/circle_icon.dart';
@@ -18,6 +19,8 @@ class SwipeCards extends StatefulWidget {
   final String title;
   final double rating;
   final String reviews;
+  final bool isLiked;
+  final Function(bool) onLikeToggle;
 
   const SwipeCards({
     super.key,
@@ -28,6 +31,8 @@ class SwipeCards extends StatefulWidget {
     required this.rating,
     required this.country,
     required this.reviews,
+    required this.isLiked,
+    required this.onLikeToggle,
   });
 
   @override
@@ -81,22 +86,47 @@ class _SwipeCardsState extends State<SwipeCards> {
                 padding: EdgeInsets.only(
                     left: 20.w, bottom: 60.h, right: 10.w, top: 10.h),
                 child: Column(
-                  // mainAxisAlignment: MainAxisAlignment.end,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Align(
                       alignment: Alignment.topRight,
                       child: Container(
+                        height: 40.h,
+                        width: 40.h,
                         decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(50.r),
+                          shape: BoxShape.circle,
                           border: Border.all(
                             color: AppColors.kWhiteColor.withOpacity(0.5),
                           ),
                         ),
-                        padding: EdgeInsets.all(10),
-                        child: Icon(
-                          CupertinoIcons.heart,
-                          color: AppColors.kWhiteColor,
+                        child: LikeButton(
+                          isLiked: widget.isLiked,
+                          onTap: (bool isLiked) async {
+                            widget.onLikeToggle(!isLiked);
+                            return !isLiked;
+                          },
+                          padding: EdgeInsets.only(left: 3.w, top: 2.h),
+                          size: 24,
+                          circleColor: CircleColor(
+                            start: AppColors.kWhiteColor.withOpacity(0.5),
+                            end: AppColors.kWhiteColor,
+                          ),
+                          bubblesColor: BubblesColor(
+                            dotPrimaryColor: AppColors.kWhiteColor,
+                            dotSecondaryColor:
+                                AppColors.kWhiteColor.withOpacity(0.5),
+                          ),
+                          likeBuilder: (bool isLiked) {
+                            return Icon(
+                              isLiked
+                                  ? CupertinoIcons.heart_fill
+                                  : CupertinoIcons.heart,
+                              color: isLiked
+                                  ? AppColors.kWhiteColor
+                                  : AppColors.kWhiteColor.withOpacity(0.7),
+                              size: 24,
+                            );
+                          },
                         ),
                       ),
                     ),
