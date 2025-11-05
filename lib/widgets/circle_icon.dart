@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:travel_bali/resources/app_colors.dart';
@@ -24,13 +26,26 @@ class CircleIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: CircleAvatar(
-        backgroundColor: backgroundColor ?? AppColors.kWhiteColor,
-        radius: radius ?? 20.h,
-        child: Icon(
-          icon,
-          color: color ?? AppColors.kBlackColor,
-          size: iconSize ?? 18.sp,
+      child: Container(
+        width: (radius ?? 20.h) * 2,
+        height: (radius ?? 20.h) * 2,
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: AppColors.kBlackColor.withOpacity(0.3),
+              blurRadius: 4,
+              offset: const Offset(0, 2),
+            )
+          ],
+          color: backgroundColor ?? AppColors.kWhiteColor,
+          shape: BoxShape.circle,
+        ),
+        child: Center(
+          child: Icon(
+            icon,
+            color: color ?? AppColors.kBlackColor,
+            size: iconSize ?? 18.sp,
+          ),
         ),
       ),
     );
