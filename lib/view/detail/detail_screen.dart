@@ -4,6 +4,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:iconsax/iconsax.dart';
+import 'package:like_button/like_button.dart';
 import 'package:travelly/models/card_model.dart';
 import 'package:travelly/resources/app_colors.dart';
 import 'package:travelly/resources/app_typography.dart';
@@ -28,7 +30,10 @@ class DetailScreen extends StatelessWidget {
               icon: Icons.arrow_back_ios_new,
               onTap: () => Get.back(),
             ),
-            CircleIcon(icon: CupertinoIcons.heart, iconSize: 24)
+            CircleIcon(
+              icon: Iconsax.heart,
+              showLikeButton: true,
+            ),
           ],
         ),
       ),
