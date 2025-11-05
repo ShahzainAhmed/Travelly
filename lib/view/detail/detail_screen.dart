@@ -46,7 +46,7 @@ class DetailScreen extends StatelessWidget {
           Align(
             alignment: Alignment.bottomCenter,
             child: Container(
-              padding: EdgeInsets.only(top: 30.h),
+              padding: EdgeInsets.only(top: 16.h),
               height: Get.height * 0.7,
               decoration: BoxDecoration(
                 color: AppColors.kBackgroundColor,
@@ -59,6 +59,14 @@ class DetailScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Divider(
+                      height: 0.1,
+                      thickness: 2.h,
+                      indent: 160.w,
+                      endIndent: 160.w,
+                      color: AppColors.kGreyColor.withOpacity(0.2),
+                    ),
+                    SizedBox(height: 24.h),
                     Padding(
                       padding: EdgeInsets.symmetric(horizontal: 30.w),
                       child: Row(
