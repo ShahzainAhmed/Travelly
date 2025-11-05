@@ -6,10 +6,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:like_button/like_button.dart';
-import 'package:travel_bali/resources/app_colors.dart';
-import 'package:travel_bali/resources/app_typography.dart';
-import 'package:travel_bali/widgets/circle_icon.dart';
-import 'package:travel_bali/widgets/star_rating.dart';
+import 'package:travelly/resources/app_colors.dart';
+import 'package:travelly/resources/app_typography.dart';
+import 'package:travelly/widgets/circle_icon.dart';
+import 'package:travelly/widgets/star_rating.dart';
 
 class SwipeCards extends StatefulWidget {
   final VoidCallback onTap;

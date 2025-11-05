@@ -4,12 +4,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:travel_bali/models/card_model.dart';
-import 'package:travel_bali/resources/app_colors.dart';
-import 'package:travel_bali/resources/app_typography.dart';
-import 'package:travel_bali/view/detail/widgets/upcoming_tours_widget.dart';
-import 'package:travel_bali/widgets/circle_icon.dart';
-import 'package:travel_bali/widgets/star_rating.dart';
+import 'package:travelly/models/card_model.dart';
+import 'package:travelly/resources/app_colors.dart';
+import 'package:travelly/resources/app_typography.dart';
+import 'package:travelly/view/detail/widgets/upcoming_tours_widget.dart';
+import 'package:travelly/widgets/circle_icon.dart';
+import 'package:travelly/widgets/star_rating.dart';
 
 class DetailScreen extends StatelessWidget {
   const DetailScreen({super.key});

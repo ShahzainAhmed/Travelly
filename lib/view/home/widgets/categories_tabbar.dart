@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:travel_bali/resources/app_colors.dart';
-import 'package:travel_bali/resources/app_typography.dart';
+import 'package:travelly/resources/app_colors.dart';
+import 'package:travelly/resources/app_typography.dart';
 
 class CategoriesTabbar extends StatefulWidget {
   const CategoriesTabbar({super.key});

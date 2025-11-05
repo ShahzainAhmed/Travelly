@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_navigation/src/root/get_material_app.dart';
 import 'package:home_indicator/home_indicator.dart';
-import 'package:travel_bali/resources/app_themes.dart';
-import 'package:travel_bali/routes/app_pages.dart';
-import 'package:travel_bali/routes/app_routes.dart';
+import 'package:travelly/resources/app_themes.dart';
+import 'package:travelly/routes/app_pages.dart';
+import 'package:travelly/routes/app_routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

@@ -1,9 +1,9 @@
 import 'package:get/get.dart';
-import 'package:travel_bali/routes/app_routes.dart';
-import 'package:travel_bali/view/detail/detail_screen.dart';
-import 'package:travel_bali/view/home/home_screen.dart';
-import 'package:travel_bali/view/splash/splash_screen.dart';
-import 'package:travel_bali/widgets/bottom_bar_widget.dart';
+import 'package:travelly/routes/app_routes.dart';
+import 'package:travelly/view/detail/detail_screen.dart';
+import 'package:travelly/view/home/home_screen.dart';
+import 'package:travelly/view/splash/splash_screen.dart';
+import 'package:travelly/widgets/bottom_bar_widget.dart';
 
 class AppPages {
   AppPages._(); // private

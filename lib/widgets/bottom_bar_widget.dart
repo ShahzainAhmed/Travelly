@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
-import 'package:travel_bali/resources/app_colors.dart';
-import 'package:travel_bali/view/home/home_screen.dart';
+import 'package:travelly/resources/app_colors.dart';
+import 'package:travelly/view/home/home_screen.dart';
 
 class BottomBar extends StatelessWidget {
   const BottomBar({super.key});

@@ -1,6 +1,6 @@
 {
-    "name": "travel_bali",
-    "short_name": "travel_bali",
+    "name": "travelly",
+    "short_name": "travelly",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -5,14 +5,14 @@ import 'package:flutter_card_swiper/flutter_card_swiper.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_core/src/get_main.dart';
 import 'package:get/get_navigation/get_navigation.dart';
-import 'package:travel_bali/models/card_model.dart';
-import 'package:travel_bali/resources/app_assets.dart';
-import 'package:travel_bali/resources/app_colors.dart';
-import 'package:travel_bali/resources/app_typography.dart';
-import 'package:travel_bali/routes/app_routes.dart';
-import 'package:travel_bali/view/home/widgets/categories_tabbar.dart';
-import 'package:travel_bali/view/home/widgets/search_bar.dart';
-import 'package:travel_bali/view/home/widgets/swipe_cards.dart';
+import 'package:travelly/models/card_model.dart';
+import 'package:travelly/resources/app_assets.dart';
+import 'package:travelly/resources/app_colors.dart';
+import 'package:travelly/resources/app_typography.dart';
+import 'package:travelly/routes/app_routes.dart';
+import 'package:travelly/view/home/widgets/categories_tabbar.dart';
+import 'package:travelly/view/home/widgets/search_bar.dart';
+import 'package:travelly/view/home/widgets/swipe_cards.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:travel_bali/resources/app_colors.dart';
+import 'package:travelly/resources/app_colors.dart';
 
 class AppThemes {
   static final ThemeData defaultTheme = ThemeData(

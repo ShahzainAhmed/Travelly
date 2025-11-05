@@ -1,4 +1,4 @@
-import 'package:travel_bali/resources/app_assets.dart';
+import 'package:travelly/resources/app_assets.dart';
 
 class CardModel {
   final String title;
