@@ -1,7 +1,7 @@
 # Travelly
 
 ## LinkedIn Post:
-
+https://www.linkedin.com/in/shahzainahmed/
 
 ## App Structure
 
