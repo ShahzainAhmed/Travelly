@@ -36,7 +36,7 @@ class CircleIcon extends StatelessWidget {
       onTap: onTap,
       child: Container(
         width: (radius ?? 20.h) * 2,
-        height: (radius ?? 20.h) * 2,
+        height: (radius ?? 18.h) * 2,
         decoration: BoxDecoration(
           boxShadow: [
             BoxShadow(

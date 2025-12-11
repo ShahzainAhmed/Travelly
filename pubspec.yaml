@@ -17,7 +17,6 @@ dependencies:
   animated_text_kit: ^4.2.2
   animate_do: ^3.3.4
   bounce: ^1.0.2
-  flutter_stripe: ^11.5.0
   flutter_svg: ^2.2.0
   flutter_local_notifications: ^19.4.0
   carousel_slider: ^5.1.1
