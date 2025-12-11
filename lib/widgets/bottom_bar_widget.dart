@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:animate_do/animate_do.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -17,48 +18,53 @@ class BottomBar extends StatelessWidget {
       extendBody: true,
       body: Obx(() => controller.screens[controller.selectedIndex.value]),
       bottomNavigationBar: Obx(
-        () => Container(
-          margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 25.h),
-          padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
-          decoration: BoxDecoration(
-            color: AppColors.kBlackColor,
-            borderRadius: BorderRadius.circular(40.r),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.15),
-                blurRadius: 15,
-                offset: const Offset(0, 8),
-              ),
-            ],
-          ),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              _buildNavItem(
-                icon: Iconsax.home,
-                selectedIcon: Iconsax.home_15,
-                index: 0,
-                controller: controller,
-              ),
-              _buildNavItem(
-                icon: Iconsax.location,
-                selectedIcon: Iconsax.location,
-                index: 1,
-                controller: controller,
-              ),
-              _buildNavItem(
-                icon: Iconsax.heart,
-                selectedIcon: Iconsax.heart,
-                index: 2,
-                controller: controller,
-              ),
-              _buildNavItem(
-                icon: Iconsax.user,
-                selectedIcon: Iconsax.user,
-                index: 3,
-                controller: controller,
-              ),
-            ],
+        () => FadeInUp(
+          animate: true,
+          delay: const Duration(milliseconds: 200),
+          duration: const Duration(milliseconds: 700),
+          child: Container(
+            margin: EdgeInsets.only(left: 20.w, right: 20.w, bottom: 25.h),
+            padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 12.h),
+            decoration: BoxDecoration(
+              color: AppColors.kBlackColor,
+              borderRadius: BorderRadius.circular(40.r),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.15),
+                  blurRadius: 15,
+                  offset: const Offset(0, 8),
+                ),
+              ],
+            ),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                _buildNavItem(
+                  icon: Iconsax.home,
+                  selectedIcon: Iconsax.home_15,
+                  index: 0,
+                  controller: controller,
+                ),
+                _buildNavItem(
+                  icon: Iconsax.location,
+                  selectedIcon: Iconsax.location,
+                  index: 1,
+                  controller: controller,
+                ),
+                _buildNavItem(
+                  icon: Iconsax.heart,
+                  selectedIcon: Iconsax.heart,
+                  index: 2,
+                  controller: controller,
+                ),
+                _buildNavItem(
+                  icon: Iconsax.user,
+                  selectedIcon: Iconsax.user,
+                  index: 3,
+                  controller: controller,
+                ),
+              ],
+            ),
           ),
         ),
       ),

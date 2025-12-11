@@ -43,14 +43,15 @@ class _CategoriesTabbarState extends State<CategoriesTabbar> {
                   padding:
                       EdgeInsets.symmetric(horizontal: 20.w, vertical: 6.h),
                   decoration: BoxDecoration(
-                    // boxShadow: [
-                    //   if (isSelectedIndex == index)
-                    //     BoxShadow(
-                    //       color: AppColors.kBlackColor.withOpacity(0.2),
-                    //       blurRadius: 1,
-                    //       offset: const Offset(0, 2),
-                    //     )
-                    // ],
+                    boxShadow: [
+                      if (isSelectedIndex != index)
+                        BoxShadow(
+                          color: AppColors.kBlackColor.withOpacity(0.1),
+                          blurRadius: 3,
+                          spreadRadius: 1,
+                          offset: const Offset(0, 1),
+                        )
+                    ],
                     color: isSelectedIndex == index
                         ? AppColors.kBlackColor
                         : AppColors.kWhiteColor,
