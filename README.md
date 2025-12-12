@@ -1,7 +1,7 @@
 # Travelly
 
 ## LinkedIn Post:
-https://www.linkedin.com/in/shahzainahmed/
+https://www.linkedin.com/feed/update/urn:li:activity:7405184647669968896/
 
 ## App Structure
 
@@ -39,5 +39,5 @@ Here are some screenshots of the application:
 
 ### Preview:
 <div align="center">
-  <video src=" " width=100/>
+  <video src="https://github.com/user-attachments/assets/fbde30aa-0ffc-4908-a0b2-6c48bf6b39bd" width=100/>
 <div/>
